@@ -1,5 +1,5 @@
 # 1 FROM — de onde você parte para construir a imagem. Pode ser uma imagem base oficial do Docker Hub ou uma imagem personalizada.
-FROM node:22-alpine
+FROM node:24-alpine
 
 # 2 WORKDIR — onde os próximos comandos rodam
 WORKDIR /app
