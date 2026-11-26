@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  # quando roda: push e pull request na main
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. baixar o código
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      # 2. instalar o Node 24, com cache do npm
+      - name: Instalar o Node 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      # 3. instalar as dependências com npm ci
+      - name: Instalar dependências
+        run: npm ci
+
+      # 4. lint
+      - name: Lint
+        run: npm run lint
+
+      # 5. typecheck
+      - name: Typecheck
+        run: npm run typecheck
+
+      # 6. test
+      - name: Testes
+        run: npm test
