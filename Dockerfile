@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Instala as dependências (incluindo devDependencies para o tsx watch)
-RUN npm install
+RUN npm ci
 
 # Copia o resto do código
 COPY . .
