@@ -29,18 +29,18 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
-      # 4. lint
+        # 4. Gerar cliente Prisma
+      - name: Gerar cliente Prisma
+        run: npx prisma generate
+
+      # 5. lint
       - name: Lint
         run: npm run lint
 
-      # 5. typecheck
+      # 6. typecheck
       - name: Typecheck
         run: npm run typecheck
 
-      # 6. test
+      # 7. test
       - name: Testes
         run: npm test
-
-      # 7. Gerar cliente Prisma
-      - name: Gerar cliente Prisma
-        run: npx prisma generate
