@@ -40,3 +40,7 @@ jobs:
       # 6. test
       - name: Testes
         run: npm test
+
+      # 7. Gerar cliente Prisma
+      - name: Gerar cliente Prisma
+        run: npx prisma generate
