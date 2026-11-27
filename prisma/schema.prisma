@@ -12,4 +12,15 @@ datasource db {
   provider = "postgresql"
 }
 
+model Event {
+  id              Int      @id @default(autoincrement())
+  source          String //de onde veio (ex.: "shopee")
+  externalEventId String   @map("external_event_id") //id do evento no marketplace
+  type            String
+  payload         Json
+  status          String   @default("received")
+  receivedAt      DateTime @default(now()) @map("received_at")
 
+  @@unique([source, externalEventId]) //não pode se repetir
+  @@map("events") //o nome da tabela no banco.
+}
