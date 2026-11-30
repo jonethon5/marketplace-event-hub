@@ -12,3 +12,13 @@ describe("GET /health", () => {
     expect(response.body).toEqual({ status: "OK" });
   });
 });
+
+describe("POST /webhooks/shopee", () => {
+  it("responde 202 com status ok", async () => {
+    const response = await request(app).post("/webhooks/shopee");
+
+    expect(response.status).toBe(202);
+
+    expect(response.body).toEqual({ ok: true });
+  });
+});
